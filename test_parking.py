@@ -1,3 +1,4 @@
+from parking.py import is_valid_code
 FREE_HOURS = 2
 RATE = 2
 DAILY_CAP = RATE * 5
