@@ -1,23 +1,24 @@
-from parking.py import is_valid_code
-FREE_HOURS = 2
-RATE = 2
-DAILY_CAP = RATE * 5
-MIN_LEN = 9
-MAX_LEN = MIN_LEN + 4
+from parking import parking_fee, is_valid_code
 
-def test_parking_fee(hours):
-    if hours <= FREE_HOURS:
-        return 0
-    fee = RATE * (hours - FREE_HOURS)
-    if fee > DAILY_CAP:
-        fee = DAILY_CAP
-        return fee
-    
-def test_is_valid_code(code):
-    if len(code) < MIN_LEN:
-        return False
-    if len(code) > MAX_LEN:
-        return False
-    if "" in code:
-        return False
-    return True
+
+def test_free_hours_175():
+    assert parking_fee(0) == 0
+    assert parking_fee(2) == 0
+
+
+def test_parking_fee_175():
+    assert parking_fee(3) == 5
+    assert parking_fee(6) == 20
+    assert parking_fee(7) == 25
+    assert parking_fee(8) == 25
+
+
+def test_valid_code_175():
+    assert is_valid_code("123456789") is True
+    assert is_valid_code("1234567890123") is True
+
+
+def test_invalid_code_175():
+    assert is_valid_code("12345678") is False
+    assert is_valid_code("12345678901234") is False
+    assert is_valid_code("123 56789") is False
